@@ -46,14 +46,12 @@ export default function SharedNotePage() {
 
   return (
     <div className="shared-page">
-      {/* Header brand */}
       <div className="shared-brand">
         <span className="shared-brand__logo">✦ NoteWise</span>
         <a href="/signup" className="btn btn--primary btn--sm">Try NoteWise Free</a>
       </div>
 
       <div className="shared-note">
-        {/* Meta */}
         <div className="shared-note__meta">
           {note.category && (
             <span className="shared-note__category">{note.category}</span>
@@ -67,10 +65,8 @@ export default function SharedNotePage() {
           </span>
         </div>
 
-        {/* Title */}
         <h1 className="shared-note__title">{note.title || 'Untitled Note'}</h1>
 
-        {/* Tags */}
         {note.tags?.length > 0 && (
           <div className="shared-note__tags">
             <Tag size={13} />
@@ -80,7 +76,6 @@ export default function SharedNotePage() {
           </div>
         )}
 
-        {/* AI Summary banner */}
         {note.aiSummary?.summary && (
           <div className="shared-note__ai-banner">
             <div className="shared-note__ai-banner-title">✦ AI Summary</div>
@@ -95,7 +90,6 @@ export default function SharedNotePage() {
           </div>
         )}
 
-        {/* Content */}
         <div className="shared-note__content">
           {note.content ? (
             <ReactMarkdown>{note.content}</ReactMarkdown>
@@ -105,7 +99,6 @@ export default function SharedNotePage() {
         </div>
       </div>
 
-      {/* Footer */}
       <div className="shared-footer">
         <p>Created with <strong>✦ NoteWise</strong> — Your AI-powered note workspace</p>
         <a href="/signup" className="btn btn--primary btn--sm">Get started free</a>

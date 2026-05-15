@@ -13,7 +13,6 @@ const {
 
 const router = express.Router();
 
-// All note routes are protected
 router.use(protect);
 
 router.route('/').get(getNotes).post(createNote);

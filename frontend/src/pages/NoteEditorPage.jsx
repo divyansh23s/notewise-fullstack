@@ -99,7 +99,6 @@ export default function NoteEditorPage() {
     scheduleAutoSave({ title, content, tags: next, category });
   };
 
-  // Manual save
   const handleManualSave = async () => {
     clearTimeout(autoSaveTimer.current);
     try {
@@ -110,13 +109,11 @@ export default function NoteEditorPage() {
     }
   };
 
-  // AI Summary
   const handleGenerateSummary = async () => {
     if (content.trim().length < 10) {
       toast.error('Write more content before generating a summary.');
       return;
     }
-    // Save first
     await updateNote(id, { title, content, tags, category });
     setAiLoading(true);
     try {
@@ -270,9 +267,7 @@ export default function NoteEditorPage() {
       )}
 
       <div className="editor-body">
-        {/* Main editor */}
         <div className="editor-main">
-          {/* Title */}
           <input
             className="editor-title"
             value={title}
@@ -281,9 +276,7 @@ export default function NoteEditorPage() {
             id="note-title-input"
           />
 
-          {/* Meta row: category + tags */}
           <div className="editor-meta">
-            {/* Category dropdown */}
             <div className="cat-dropdown">
               <button
                 className="cat-dropdown__btn"
@@ -306,7 +299,6 @@ export default function NoteEditorPage() {
               )}
             </div>
 
-            {/* Tags */}
             <div className="tag-editor">
               <Tag size={13} />
               {tags.map((t) => (
@@ -325,7 +317,6 @@ export default function NoteEditorPage() {
             </div>
           </div>
 
-          {/* Editor / Preview */}
           {preview ? (
             <div className="editor-preview">
               {content ? (
@@ -346,7 +337,6 @@ export default function NoteEditorPage() {
           )}
         </div>
 
-        {/* AI Sidebar */}
         {aiResult && (
           <div className="ai-panel">
             <div className="ai-panel__header">

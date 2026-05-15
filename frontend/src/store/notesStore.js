@@ -9,7 +9,6 @@ export const useNotesStore = create((set, get) => ({
   error: null,
   pagination: { total: 0, page: 1, pages: 1 },
 
-  // ── Fetch list ────────────────────────────────────────────────────────────
   fetchNotes: async (params = {}) => {
     set({ loading: true, error: null });
     try {
@@ -20,7 +19,6 @@ export const useNotesStore = create((set, get) => ({
     }
   },
 
-  // ── Fetch single ──────────────────────────────────────────────────────────
   fetchNote: async (id) => {
     set({ loading: true, error: null });
     try {
@@ -33,7 +31,6 @@ export const useNotesStore = create((set, get) => ({
     }
   },
 
-  // ── Create ────────────────────────────────────────────────────────────────
   createNote: async (payload = {}) => {
     try {
       const { data } = await api.post('/notes', payload);
@@ -44,7 +41,6 @@ export const useNotesStore = create((set, get) => ({
     }
   },
 
-  // ── Update (auto-save) ────────────────────────────────────────────────────
   updateNote: async (id, updates) => {
     set({ saving: true });
     try {
@@ -61,7 +57,6 @@ export const useNotesStore = create((set, get) => ({
     }
   },
 
-  // ── Delete ────────────────────────────────────────────────────────────────
   deleteNote: async (id) => {
     try {
       await api.delete(`/notes/${id}`);
@@ -74,7 +69,6 @@ export const useNotesStore = create((set, get) => ({
     }
   },
 
-  // ── Generate AI Summary ───────────────────────────────────────────────────
   generateSummary: async (id) => {
     try {
       const { data } = await api.post(`/notes/${id}/generate-summary`);
@@ -88,7 +82,6 @@ export const useNotesStore = create((set, get) => ({
     }
   },
 
-  // ── Share ─────────────────────────────────────────────────────────────────
   shareNote: async (id) => {
     const { data } = await api.post(`/notes/${id}/share`);
     set((s) => ({

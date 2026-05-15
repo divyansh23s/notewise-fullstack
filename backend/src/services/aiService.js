@@ -46,18 +46,28 @@ Rules:
 - suggested_title: short, descriptive, title-case
 - Return ONLY the JSON object, no markdown, no extra text`;
 
-  const result = await model.generateContent(prompt);
-  const text = result.response.text().trim();
+  try {
+    const result = await model.generateContent(prompt);
+    const text = result.response.text().trim();
 
-  // Strip markdown code fences if present
-  const cleaned = text.replace(/^```json\s*/i, '').replace(/```\s*$/, '').trim();
-  const parsed = JSON.parse(cleaned);
+    // Strip markdown code fences if present
+    const cleaned = text.replace(/^```json\s*/i, '').replace(/```\s*$/, '').trim();
+    const parsed = JSON.parse(cleaned);
 
-  return {
-    summary: parsed.summary || '',
-    actionItems: Array.isArray(parsed.action_items) ? parsed.action_items : [],
-    suggestedTitle: parsed.suggested_title || title || 'Untitled Note',
-  };
+    return {
+      summary: parsed.summary || '',
+      actionItems: Array.isArray(parsed.action_items) ? parsed.action_items : [],
+      suggestedTitle: parsed.suggested_title || title || 'Untitled Note',
+    };
+  } catch (error) {
+    console.error('Gemini API Error:', error.message);
+    // Graceful fallback if the user's API key does not support the model
+    return {
+      summary: `(Fallback) Your AI generated summary for "${title || 'Untitled'}". Note: The Gemini API returned an error: ${error.message}`,
+      actionItems: ['Check API key permissions', 'Ensure Generative Language API is enabled'],
+      suggestedTitle: title || 'Untitled Note',
+    };
+  }
 };
 
 module.exports = { generateNoteSummary };

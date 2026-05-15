@@ -52,7 +52,6 @@ const noteSchema = new mongoose.Schema(
       type: String,
       unique: true,
       sparse: true,
-      default: null,
     },
     aiSummary: {
       type: aiSummarySchema,
@@ -78,18 +77,16 @@ const noteSchema = new mongoose.Schema(
 // Indexes for fast search & filter
 noteSchema.index({ owner: 1, isArchived: 1, updatedAt: -1 });
 noteSchema.index({ owner: 1, tags: 1 });
-noteSchema.index({ shareId: 1 });
 noteSchema.index({ title: 'text', content: 'text', tags: 'text' });
 
 // Auto-update wordCount and lastEditedAt
-noteSchema.pre('save', function (next) {
+noteSchema.pre('save', function () {
   if (this.isModified('content')) {
     this.wordCount = this.content
       ? this.content.trim().split(/\s+/).filter(Boolean).length
       : 0;
     this.lastEditedAt = new Date();
   }
-  next();
 });
 
 module.exports = mongoose.model('Note', noteSchema);

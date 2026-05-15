@@ -25,7 +25,6 @@ export default function Sidebar({ darkMode, toggleDark }) {
 
   return (
     <>
-      {/* Mobile toggle */}
       <button
         className="sidebar-mobile-toggle"
         onClick={() => setOpen(!open)}
@@ -70,13 +69,11 @@ export default function Sidebar({ darkMode, toggleDark }) {
 
         <div className="sidebar__spacer" />
 
-        {/* Dark mode toggle */}
         <button className="sidebar__theme-btn" onClick={toggleDark}>
           {darkMode ? <Sun size={16} /> : <Moon size={16} />}
           <span>{darkMode ? 'Light Mode' : 'Dark Mode'}</span>
         </button>
 
-        {/* User */}
         <div className="sidebar__user">
           <div className="sidebar__avatar">
             {user?.name?.[0]?.toUpperCase() || 'U'}

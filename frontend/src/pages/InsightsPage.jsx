@@ -13,7 +13,6 @@ export default function InsightsPage() {
         const res = await api.get('/insights');
         setData(res.data.data);
       } catch {
-        // silently fail
       } finally {
         setLoading(false);
       }
@@ -92,7 +91,6 @@ export default function InsightsPage() {
       </div>
 
       <div className="insights-body">
-        {/* Weekly activity chart */}
         <div className="insight-card">
           <div className="insight-card__header">
             <Calendar size={18} />
@@ -143,7 +141,6 @@ export default function InsightsPage() {
           )}
         </div>
 
-        {/* Top tags */}
         <div className="insight-card">
           <div className="insight-card__header">
             <Tag size={18} />

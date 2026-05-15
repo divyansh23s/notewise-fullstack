@@ -4,7 +4,6 @@ const User = require('../models/User');
 const Activity = require('../models/Activity');
 const { generateNoteSummary } = require('../services/aiService');
 
-// ─── helpers ────────────────────────────────────────────────────────────────
 
 const todayStr = () => new Date().toISOString().split('T')[0];
 
@@ -16,7 +15,6 @@ const bumpActivity = async (userId, field) => {
   );
 };
 
-// ─── GET /notes ──────────────────────────────────────────────────────────────
 
 const getNotes = async (req, res) => {
   try {
@@ -36,12 +34,10 @@ const getNotes = async (req, res) => {
       isArchived: archived === 'true',
     };
 
-    // Full-text search
     if (q && q.trim()) {
       filter.$text = { $search: q.trim() };
     }
 
-    // Tag filter (comma-separated or array)
     if (tags) {
       const tagList = Array.isArray(tags)
         ? tags
@@ -59,7 +55,7 @@ const getNotes = async (req, res) => {
         .sort(sortObj)
         .skip(skip)
         .limit(Number(limit))
-        .select('-content') // list view: omit heavy content
+        .select('-content')
         .lean(),
       Note.countDocuments(filter),
     ]);
@@ -79,7 +75,6 @@ const getNotes = async (req, res) => {
   }
 };
 
-// ─── GET /notes/:id ──────────────────────────────────────────────────────────
 
 const getNoteById = async (req, res) => {
   try {
@@ -98,7 +93,6 @@ const getNoteById = async (req, res) => {
   }
 };
 
-// ─── POST /notes ─────────────────────────────────────────────────────────────
 
 const createNote = async (req, res) => {
   try {
@@ -120,7 +114,6 @@ const createNote = async (req, res) => {
   }
 };
 
-// ─── PATCH /notes/:id ────────────────────────────────────────────────────────
 
 const updateNote = async (req, res) => {
   try {
@@ -149,7 +142,6 @@ const updateNote = async (req, res) => {
   }
 };
 
-// ─── DELETE /notes/:id ───────────────────────────────────────────────────────
 
 const deleteNote = async (req, res) => {
   try {
@@ -169,7 +161,6 @@ const deleteNote = async (req, res) => {
   }
 };
 
-// ─── POST /notes/:id/generate-summary ────────────────────────────────────────
 
 const generateSummary = async (req, res) => {
   try {
@@ -201,7 +192,6 @@ const generateSummary = async (req, res) => {
 
     await note.save();
 
-    // Update AI usage counters
     await User.findByIdAndUpdate(req.user._id, { $inc: { aiUsageCount: 1 } });
     await bumpActivity(req.user._id, 'aiRequests');
 
@@ -225,7 +215,6 @@ const generateSummary = async (req, res) => {
   }
 };
 
-// ─── POST /notes/:id/share ────────────────────────────────────────────────────
 
 const shareNote = async (req, res) => {
   try {
@@ -253,7 +242,6 @@ const shareNote = async (req, res) => {
   }
 };
 
-// ─── DELETE /notes/:id/share (unshare) ───────────────────────────────────────
 
 const unshareNote = async (req, res) => {
   try {
@@ -274,7 +262,6 @@ const unshareNote = async (req, res) => {
   }
 };
 
-// ─── GET /shared/:shareId (public) ───────────────────────────────────────────
 
 const getSharedNote = async (req, res) => {
   try {
@@ -291,7 +278,6 @@ const getSharedNote = async (req, res) => {
         message: 'Shared note not found or no longer public.',
       });
 
-    // Strip sensitive fields
     delete note.owner.email;
 
     res.json({ success: true, data: note });
@@ -300,26 +286,22 @@ const getSharedNote = async (req, res) => {
   }
 };
 
-// ─── GET /insights ────────────────────────────────────────────────────────────
 
 const getInsights = async (req, res) => {
   try {
     const userId = req.user._id;
 
-    // Get all user notes (lightweight)
     const allNotes = await Note.find({ owner: userId, isArchived: false })
       .select('title tags updatedAt createdAt aiSummary wordCount')
       .lean();
 
     const totalNotes = allNotes.length;
 
-    // Recently edited (last 5)
     const recentNotes = [...allNotes]
       .sort((a, b) => new Date(b.updatedAt) - new Date(a.updatedAt))
       .slice(0, 5)
       .map((n) => ({ _id: n._id, title: n.title, updatedAt: n.updatedAt }));
 
-    // Most-used tags
     const tagCount = {};
     allNotes.forEach((n) =>
       (n.tags || []).forEach((t) => {
@@ -331,12 +313,10 @@ const getInsights = async (req, res) => {
       .slice(0, 10)
       .map(([tag, count]) => ({ tag, count }));
 
-    // AI usage
     const user = await User.findById(userId).select('aiUsageCount').lean();
     const aiUsageCount = user?.aiUsageCount || 0;
     const notesWithAI = allNotes.filter((n) => n.aiSummary).length;
 
-    // Weekly activity (last 7 days)
     const sevenDaysAgo = new Date();
     sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 6);
     const sevenDaysAgoStr = sevenDaysAgo.toISOString().split('T')[0];
@@ -348,7 +328,6 @@ const getInsights = async (req, res) => {
       .sort({ date: 1 })
       .lean();
 
-    // Build a full 7-day map
     const weeklyActivity = [];
     for (let i = 6; i >= 0; i--) {
       const d = new Date();

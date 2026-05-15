@@ -30,7 +30,6 @@ export default function NotesListPage() {
 
   useEffect(() => { load(); }, []);
 
-  // Collect all unique tags from loaded notes
   useEffect(() => {
     const tags = new Set();
     notes.forEach((n) => n.tags?.forEach((t) => tags.add(t)));
@@ -77,7 +76,6 @@ export default function NotesListPage() {
 
   return (
     <div className="notes-list-page">
-      {/* Header */}
       <div className="notes-list__header">
         <div>
           <h1 className="page-title">My Notes</h1>
@@ -88,7 +86,6 @@ export default function NotesListPage() {
         </button>
       </div>
 
-      {/* Search + Filters */}
       <div className="notes-list__filters">
         <div className="search-box">
           <Search size={16} className="search-box__icon" />
@@ -138,7 +135,6 @@ export default function NotesListPage() {
         )}
       </div>
 
-      {/* Notes grid */}
       {loading ? (
         <div className="notes-list__loading">
           {[...Array(6)].map((_, i) => (
